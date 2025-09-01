@@ -1,0 +1,123 @@
+<html>
+<head>
+  <title>iPhone Calculator</title>
+  <style>
+    body {
+      background: #e6ecf0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+    }
+    .calculator {
+      background: #000;
+      border-radius: 40px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+    .display {
+      color: white;
+      font-size: 48px;
+      text-align: right;
+      padding: 20px 10px;
+      height: 80px;
+      overflow: hidden;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 70px;
+      font-size: 24px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .gray { background: #a5a5a5; color: black; }
+    .orange { background: #f1a33c; color: white; }
+    .dark { background: #333333; color: white; }
+    .zero {
+      grid-column: span 2;
+      border-radius: 35px;
+      text-align: left;
+      padding-left: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="gray" onclick="clearDisplay()">C</button>
+      <button class="gray" onclick="toggleSign()">+/-</button>
+      <button class="gray" onclick="addToDisplay('%')">%</button>
+      <button class="orange" onclick="addToDisplay('/')">÷</button>
+
+      <button class="dark" onclick="addToDisplay('7')">7</button>
+      <button class="dark" onclick="addToDisplay('8')">8</button>
+      <button class="dark" onclick="addToDisplay('9')">9</button>
+      <button class="orange" onclick="addToDisplay('*')">×</button>
+
+      <button class="dark" onclick="addToDisplay('4')">4</button>
+      <button class="dark" onclick="addToDisplay('5')">5</button>
+      <button class="dark" onclick="addToDisplay('6')">6</button>
+      <button class="orange" onclick="addToDisplay('-')">−</button>
+
+      <button class="dark" onclick="addToDisplay('1')">1</button>
+      <button class="dark" onclick="addToDisplay('2')">2</button>
+      <button class="dark" onclick="addToDisplay('3')">3</button>
+      <button class="orange" onclick="addToDisplay('+')">+</button>
+
+      <button class="dark zero" onclick="addToDisplay('0')">0</button>
+      <button class="dark" onclick="addDot()">.</button>
+      <button class="orange" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+
+    function addToDisplay(value) {
+      if (display.innerText === '0' || display.innerText === 'Error') {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = '0';
+    }
+
+    function calculate() {
+      try {
+        display.innerText = eval(display.innerText.replace('%', '/100'));
+      } catch {
+        display.innerText = 'Error';
+      }
+    }
+
+    function addDot() {
+      let current = display.innerText;
+      let lastNumber = current.split(/[\+\-\*\/]/).pop();
+      if (!lastNumber.includes('.')) {
+        display.innerText += '.';
+      }
+    }
+
+    function toggleSign() {
+      try {
+        display.innerText = String(eval(display.innerText) * -1);
+      } catch {
+        display.innerText = 'Error';
+      }
+    }
+  </script>
+
+</body>
+</html>
